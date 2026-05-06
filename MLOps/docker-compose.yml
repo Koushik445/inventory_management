@@ -1,0 +1,63 @@
+# =============================================================================
+# docker-compose.yml
+# =============================================================================
+# Spins up:
+#   1. mlflow-server  — tracking server + artifact store (port 5001)
+#   2. rl-trainer     — runs train.py inside the container
+#
+# Usage:
+#   docker compose up --build          # start everything
+#   docker compose up mlflow-server    # start only the MLflow UI
+#   docker compose run rl-trainer python MLOps/hparam_tuning.py
+# =============================================================================
+
+version: "3.9"
+
+services:
+
+  # ---------------------------------------------------------------------------
+  # MLflow tracking server
+  # ---------------------------------------------------------------------------
+  mlflow-server:
+    image: ghcr.io/mlflow/mlflow:v2.12.2
+    container_name: mlflow-server
+    ports:
+      - "5001:5001"
+    volumes:
+      - mlflow-artifacts:/mlflow/artifacts
+      - mlflow-db:/mlflow/db
+    command: >
+      mlflow server
+        --host 0.0.0.0
+        --port 5001
+        --backend-store-uri sqlite:////mlflow/db/mlflow.db
+        --default-artifact-root /mlflow/artifacts
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---------------------------------------------------------------------------
+  # RL training container
+  # ---------------------------------------------------------------------------
+  rl-trainer:
+    build:
+      context: ..           # project root (one level above MLOps/)
+      dockerfile: MLOps/Dockerfile
+    container_name: rl-trainer
+    depends_on:
+      mlflow-server:
+        condition: service_healthy
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow-server:5001
+      - PYTHONPATH=/app
+    volumes:
+      - ../results:/app/results      # persist evaluation plots & CSVs
+      - ../models:/app/models        # persist model checkpoints
+      - ../logs:/app/logs            # persist training logs
+    command: ["python", "train.py", "--device", "cpu"]
+
+volumes:
+  mlflow-artifacts:
+  mlflow-db:

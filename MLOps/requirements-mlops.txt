@@ -1,0 +1,19 @@
+# MLOps/ — server-side and tooling dependencies
+# Install on the machine running the MLflow server / CI pipeline
+# pip install -r MLOps/requirements-mlops.txt
+
+# MLflow tracking server & model registry
+mlflow>=2.12.0
+
+# Hyperparameter tuning (used by hparam_tuning.py)
+# No extra deps needed — uses Python's itertools for grid search
+
+# For future Optuna-based tuning (uncomment when ready):
+# optuna>=3.6.0
+# optuna-integration[mlflow]>=3.6.0
+
+# Data analysis of sweep results
+pandas>=2.0.0
+
+# Docker SDK (if running container management scripts)
+# docker>=7.0.0

@@ -1,0 +1,35 @@
+# RL Inventory Optimization — Full dependency set (Phase 1 + 2 + 3)
+# Install with: pip install -r requirements.txt
+
+# Core scientific stack
+numpy>=1.24.0
+scipy>=1.10.0
+pandas>=2.0.0
+
+# Configuration
+PyYAML>=6.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Deep learning (DQN)
+torch>=2.0.0
+
+# MLOps (see also MLOps/requirements-mlops.txt for server-side deps)
+mlflow>=2.12.0
+
+# Streamlit dashboard (Phase 3)
+streamlit>=1.32.0
+plotly>=5.18.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Optional: coloured console logging
+colorlog>=6.7.0
+
+# Optional: Jupyter notebooks
+jupyter>=1.0.0
+ipykernel>=6.0.0

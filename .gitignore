@@ -1,0 +1,133 @@
+# =============================================================================
+# RL Inventory Optimization — .gitignore
+# =============================================================================
+
+# Virtual environment
+inventory/
+.venv/
+venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+wheels/
+
+# PyTest / Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.coveragerc
+nosetests.xml
+test-results/
+
+# MyPy / type checkers
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow-artifacts/
+
+# Trained models (large binaries — use MLflow registry instead)
+models/checkpoint_ep*/
+models/final/
+models/best/
+*.pt
+*.pth
+*.pkl
+*.ckpt
+
+# Results & outputs (generated — do not commit)
+results/*.png
+results/*.csv
+results/*.json
+results/*.md
+
+# Logs
+logs/
+*.log
+
+# Environment / secrets
+.env
+.env.*
+*.env
+config/secrets.yaml
+config/local.yaml
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V9
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Docker
+.dockerignore
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Misc
+*.bak
+*.tmp
+*.orig
+tmp/
+temp/
+
+
+# Docker / cache
+*.tar
+.cache/
+
+# Streamlit cache
+.streamlit/cache/
+
+# Python env files
+.python-version
+
+
+results/
+models/
+mlflow.db
+mlflow-artifacts/

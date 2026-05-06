@@ -1,0 +1,117 @@
+# =============================================================================
+# RL Inventory Optimization - Master Configuration  (Phase 2)
+# =============================================================================
+
+project:
+  name: "RL Adaptive Inventory Optimization"
+  version: "2.0.0"
+  seed: 42
+
+# -----------------------------------------------------------------------------
+# Environment Configuration  (unchanged from Phase 1)
+# -----------------------------------------------------------------------------
+environment:
+  max_inventory: 100
+  initial_inventory: 50
+  lead_time: 2
+  review_period: 1
+  episode_length: 365
+
+  demand:
+    distribution: "poisson"
+    mean: 20.0
+    std: 5.0
+    min: 5
+    max: 40
+    seasonality:
+      enabled: true
+      amplitude: 0.3
+      period: 90
+
+  costs:
+    holding_cost: 1.0
+    shortage_cost: 10.0
+    ordering_cost_fixed: 50.0
+    ordering_cost_variable: 2.0
+    unit_revenue: 15.0
+
+  actions:
+    order_quantities: [0, 10, 20, 30, 40, 50]
+
+  state:
+    include_inventory: true
+    include_demand_history: true
+    demand_history_window: 7
+    include_time_features: true
+
+# -----------------------------------------------------------------------------
+# Agent Configuration — choose type: "q_learning" | "dqn"
+# -----------------------------------------------------------------------------
+agent:
+  type: "dqn"                    # ← Switch to DQN for Phase 2
+
+  # Shared hyperparameters
+  discount_factor: 0.99
+
+  # Q-learning specific (used when type=q_learning)
+  learning_rate: 0.1
+  q_init: "optimistic"
+  optimistic_value: 10.0
+
+  # DQN specific (used when type=dqn)
+  dqn:
+    learning_rate: 0.0005        # Adam LR for the Q-network
+    hidden_dims: [128, 128]      # MLP hidden layer sizes
+    batch_size: 64
+    target_update_freq: 500      # Steps between hard target syncs
+    grad_clip: 10.0              # Gradient norm clipping (0 = disabled)
+
+    replay_buffer:
+      capacity: 50000            # Max transitions stored
+      min_size_to_train: 1000    # Fill buffer before first update
+
+  # Exploration — shared by both agents
+  exploration:
+    strategy: "epsilon_greedy"
+    decay_mode: "exponential"    # exponential | linear | step
+    epsilon_start: 1.0
+    epsilon_end: 0.05
+    epsilon_decay: 0.997         # per-episode multiplicative decay
+    linear_decay_steps: 800      # used if decay_mode=linear
+    softmax_temperature: 1.0
+    ucb_c: 1.0
+
+# -----------------------------------------------------------------------------
+# Training Configuration
+# -----------------------------------------------------------------------------
+training:
+  n_episodes: 1000
+  eval_frequency: 50
+  eval_episodes: 10
+  save_frequency: 200
+  early_stopping:
+    enabled: true
+    patience: 150
+    min_delta: 0.5
+
+# -----------------------------------------------------------------------------
+# Logging & Output
+# -----------------------------------------------------------------------------
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  results_dir: "results"
+  models_dir: "models"
+
+# -----------------------------------------------------------------------------
+# MLflow — configured here, MLOps/ folder owns server & registry
+# -----------------------------------------------------------------------------
+mlflow:
+  enabled: true
+  tracking_uri: "http://localhost:5001"
+  experiment_name: "rl_inventory_optimization"
+  run_tags:
+    project: "RL Inventory Phase 2"
+    team: "RL-MLOps"
+  log_model_every_n_episodes: 200   # register artifact periodically
+  register_model_name: "InventoryDQN"
