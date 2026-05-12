@@ -131,3 +131,4 @@ results/
 models/
 mlflow.db
 mlflow-artifacts/
+/results
